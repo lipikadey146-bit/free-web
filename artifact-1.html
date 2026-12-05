@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lopis.com | Premium Online Shopping</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* Top Announcement Ticker */
+        .announcement-bar {
+            background: linear-gradient(90deg, #ff6b00, #ff8c00);
+            color: white;
+            padding: 8px 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .countdown-timer {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            background-color: #0f172a;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 14px 30px;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 800;
+            color: #ff6b00;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #38bdf8;
+            font-size: 14px;
+            margin-left: 2px;
+            font-weight: 600;
+        }
+
+        .nav-location {
+            font-size: 12px;
+            color: #94a3b8;
+            cursor: pointer;
+        }
+        .nav-location strong { font-size: 13px; color: white; display: block; }
+
+        .search-container {
+            display: flex;
+            flex-grow: 1;
+            height: 44px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .search-category {
+            background: #e2e8f0;
+            border: none;
+            padding: 0 14px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #334155;
+            font-size: 13px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 16px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .search-btn {
+            background: #ff6b00;
+            color: white;
+            border: none;
+            width: 55px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background 0.2s;
+        }
+        .search-btn:hover { background: #e05d00; }
+
+        .nav-tools {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            font-size: 13px;
+        }
+
+        .nav-link { color: white; text-decoration: none; cursor: pointer; }
+
+        .icon-badge-container {
+            position: relative;
+            font-size: 22px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .badge-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #ff6b00;
+            color: white;
+            font-weight: 800;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 20px;
+            border: 2px solid #0f172a;
+        }
+
+        /* Sub Navigation */
+        .sub-nav {
+            background-color: #1e293b;
+            color: white;
+            display: flex;
+            gap: 24px;
+            padding: 10px 30px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .sub-nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+        .sub-nav a:hover { color: #ff6b00; }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.5)), 
+                        url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 360px;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+            color: white;
+        }
+
+        .hero-content { max-width: 550px; }
+        .hero-badge {
+            background: #ff6b00;
+            color: white;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .hero-title { font-size: 40px; font-weight: 800; line-height: 1.1; margin-bottom: 12px; }
+        .hero-subtitle { font-size: 15px; color: #cbd5e1; margin-bottom: 24px; }
+        .hero-btn {
+            background: #ff6b00;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
+            transition: transform 0.2s;
+        }
+        .hero-btn:hover { transform: translateY(-2px); }
+
+        /* Main Section & Layout */
+        .main-layout {
+            max-width: 1400px;
+            margin: -40px auto 50px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 25px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Filter Sidebar */
+        .filter-sidebar {
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            height: fit-content;
+        }
+
+        .filter-group { margin-bottom: 25px; }
+        .filter-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #0f172a; }
+        .filter-option { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 8px; color: #475569; cursor: pointer; }
+        .filter-option input { accent-color: #ff6b00; cursor: pointer; }
+
+        .price-range {
+            width: 100%;
+            accent-color: #ff6b00;
+        }
+
+        /* Product Content Area */
+        .content-area { display: flex; flex-direction: column; gap: 20px; }
+
+        /* Categories Row */
+        .categories-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+        }
+        .category-card {
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .category-card:hover { transform: translateY(-3px); }
+        .category-card i { font-size: 22px; color: #ff6b00; margin-bottom: 5px; }
+        .category-card h4 { font-size: 12px; font-weight: 600; }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 16px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .card-actions {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 5;
+        }
+
+        .action-btn {
+            background: rgba(241, 245, 249, 0.9);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #64748b;
+            transition: color 0.2s, background 0.2s;
+        }
+        .action-btn:hover { color: #ff6b00; background: #fff3eb; }
+
+        .discount-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 7px;
+            border-radius: 6px;
+        }
+
+        .img-box {
+            width: 100%;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .product-img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.3s; }
+        .product-card:hover .product-img { transform: scale(1.08); }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 6px;
+            color: #1e293b;
+            height: 38px;
+            overflow: hidden;
+        }
+
+        .rating { color: #f59e0b; font-size: 12px; margin-bottom: 8px; font-weight: 500; }
+        .rating span { color: #64748b; }
+
+        .price-box { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+        .price { font-size: 20px; color: #0f172a; font-weight: 800; }
+        .old-price { font-size: 13px; color: #94a3b8; text-decoration: line-through; }
+
+        .add-cart-btn {
+            background: #0f172a;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+        .add-cart-btn:hover { background: #ff6b00; }
+
+        /* Slide-Out Shopping Cart Drawer */
+        .cart-drawer-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0; right: -400px; width: 380px; height: 100%;
+            background: white;
+            z-index: 201;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            transition: right 0.3s ease;
+        }
+
+        .cart-drawer.open { right: 0; }
+        .cart-drawer-overlay.open { display: block; opacity: 1; }
+
+        .cart-header {
+            padding: 20px;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .close-cart { cursor: pointer; font-size: 20px; color: #94a3b8; }
+
+        .cart-body { padding: 20px; flex-grow: 1; overflow-y: auto; }
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            align-items: center;
+        }
+        .cart-item img { width: 50px; height: 50px; object-fit: contain; }
+        .cart-item-info { flex-grow: 1; }
+        .cart-item-title { font-size: 13px; font-weight: 600; }
+        .cart-item-price { font-size: 14px; font-weight: 700; color: #ff6b00; }
+
+        .cart-footer { padding: 20px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+        .cart-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; margin-bottom: 15px; }
+        .checkout-btn {
+            background: #ff6b00; color: white; border: none; width: 100%; padding: 14px; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer;
+        }
+
+        /* Quick View Popup Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-card {
+            background: white;
+            width: 90%;
+            max-width: 700px;
+            border-radius: 20px;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            position: relative;
+        }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 22px; cursor: pointer; color: #94a3b8; }
+
+        /* Toast Popup Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0f172a;
+            color: white;
+            padding: 14px 22px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 400;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast i { color: #10b981; font-size: 18px; }
+
+        /* Newsletter & Footer */
+        .newsletter {
+            background: #1e293b;
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 1360px;
+            margin: 0 auto 50px auto;
+        }
+        .newsletter h3 { font-size: 24px; margin-bottom: 8px; font-weight: 800; }
+        .newsletter-form { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+        .newsletter-form input { padding: 12px 20px; border-radius: 30px; border: none; width: 320px; outline: none; }
+        .newsletter-form button { background: #ff6b00; color: white; border: none; padding: 12px 25px; border-radius: 30px; font-weight: 700; cursor: pointer; }
+
+        footer { background: #0f172a; color: #cbd5e1; padding: 50px 30px 20px 30px; font-size: 14px; }
+        .footer-grid { max-width: 1350px; margin: 0 auto 40px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .footer-col h4 { color: white; margin-bottom: 15px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: #94a3b8; text-decoration: none; }
+        .footer-col ul li a:hover { color: #ff6b00; }
+        .footer-bottom { max-width: 1350px; margin: 0 auto; border-top: 1px solid #334155; padding-top: 20px; display: flex; justify-content: space-between; color: #64748b; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Announcement Bar with Live Countdown -->
+    <div class="announcement-bar">
+        <div>🔥 FLASH SALE: Extra 20% OFF on all Tech Accessories! Use code: <strong>LOPIS20</strong></div>
+        <div>Ends in: <span class="countdown-timer" id="timer">04h 32m 15s</span></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <div class="navbar">
+        <a href="#" class="logo">lopis<span>.com</span></a>
+        
+        <div class="nav-location">
+            Deliver to
+            <strong>📍 New York, 10001</strong>
+        </div>
+
+        <div class="search-container">
+            <select class="search-category">
+                <option>All Categories</option>
+                <option>Laptops</option>
+                <option>Smartphones</option>
+                <option>Audio</option>
+                <option>Wearables</option>
+            </select>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search 100,000+ items on Lopis..." onkeyup="searchProducts()">
+            <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <div class="nav-tools">
+            <div class="nav-link">
+                Hello, Sign in
+                <strong style="display:block;">Account & Orders</strong>
+            </div>
+
+            <!-- Wishlist Icon -->
+            <div class="icon-badge-container" title="Wishlist">
+                <i class="fa-regular fa-heart"></i>
+                <span class="badge-count" id="wishlistCount">0</span>
+            </div>
+
+            <!-- Cart Icon (Drawer Trigger) -->
+            <div class="icon-badge-container" onclick="toggleCartDrawer()" title="Shopping Cart">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="badge-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sub Header Navigation -->
+    <div class="sub-nav">
+        <a href="#"><i class="fa-solid fa-bars"></i> All Categories</a>
+        <a href="#"><i class="fa-solid fa-bolt"></i> Flash Deals</a>
+        <a href="#">Best Sellers</a>
+        <a href="#">New Releases</a>
+        <a href="#">Customer Service</a>
+        <a href="#">Sell on Lopis</a>
+    </div>
+
+    <!-- Hero Banner Section -->
+    <div class="hero-banner">
+        <div class="hero-content">
+            <span class="hero-badge">Mega Summer Deal</span>
+            <h1 class="hero-title">Next-Gen Tech Essentials</h1>
+            <p class="hero-subtitle">Discover premium laptops, noise-canceling headphones, and 4K cameras with free fast delivery.</p>
+            <a href="#products" class="hero-btn">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <!-- Main Content & Sidebar Layout -->
+    <div class="main-layout" id="products">
+
+        <!-- Left Filter Sidebar -->
+        <div class="filter-sidebar">
+            <div class="filter-group">
+                <div class="filter-title">Categories</div>
+                <label class="filter-option"><input type="checkbox" checked> All Products</label>
+                <label class="filter-option"><input type="checkbox"> Laptops & Computers</label>
+                <label class="filter-option"><input type="checkbox"> Audio & Headphones</label>
+                <label class="filter-option"><input type="checkbox"> Smartwatches</label>
+                <label class="filter-option"><input type="checkbox"> Cameras & Gaming</label>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title">Price Range</div>
+                <input type="range" class="price-range" min="50" max="2000" value="1500" oninput="document.getElementById('priceVal').innerText = '$' + this.value">
+                <div style="font-size: 13px; font-weight: 600; margin-top: 5px; color: #64748b;">Max Price: <span id="priceVal" style="color: #ff6b00;">$1500</span></div>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title">Customer Rating</div>
+                <label class="filter-option"><input type="radio" name="rating"> ★★★★☆ & Up</label>
+                <label class="filter-option"><input type="radio" name="rating"> ★★★☆☆ & Up</label>
+            </div>
+        </div>
+
+        <!-- Product Area -->
+        <div class="content-area">
+
+            <!-- Category Cards -->
+            <div class="categories-row">
+                <div class="category-card"><i class="fa-solid fa-laptop"></i><h4>Laptops</h4></div>
+                <div class="category-card"><i class="fa-solid fa-mobile"></i><h4>Phones</h4></div>
+                <div class="category-card"><i class="fa-solid fa-headphones"></i><h4>Audio</h4></div>
+                <div class="category-card"><i class="fa-solid fa-clock"></i><h4>Watches</h4></div>
+                <div class="category-card"><i class="fa-solid fa-camera"></i><h4>Cameras</h4></div>
+            </div>
+
+            <!-- Products Grid (8 Items) -->
+            <div class="products-grid" id="productGrid">
+
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="card-actions">
+                        <button class="action-btn" onclick="toggleWishlist(this)"><i class="fa-regular fa-heart"></i></button>
+                        <button class="action-btn" onclick="openQuickView('Apple MacBook Air M2', '$1,099.00', 'https://m.media-amazon.com/images/I/71TPda7cwUL._AC_SX679_.jpg')"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+                    <span class="discount-badge">SAVE 15%</span>
+                    <div class="img-box">
+                        <img src="https://m.media-amazon.com/images/I/71TPda7cwUL._AC_SX679_.jpg" class="product-img" alt="MacBook">
+                    </div>
+                    <div>
+                        <div class="product-title">Apple MacBook Air M2 Chip (13.6-inch, 8GB RAM, 256GB SSD)</div>
+                        <div class="rating">★★★★★ <span>(1,240)</span></div>
+                        <div class="price-box"><span class="price">$1,099.00</span><span class="old-price">$1,299.00</span></div>
+                    </div>
+                    <button class="add-cart-btn" onclick="addToCart('Apple MacBook Air M2', 1099, 'https://m.media-amazon.com/images/I/71TPda7cwUL._AC_SX679_.jpg')"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="card-actions">
+                        <button class="action-btn" onclick="toggleWishlist(this)"><i class="fa-regular fa-heart"></i></button>
+                        <button class="action-btn" onclick="openQuickView('Sony WH-1000XM5 Headphones', '$398.00', 'https://m.media-amazon.com/images/I/61SUj2aKoEL._AC_SX679_.jpg')"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+                    <span class="discount-badge">SAVE 20%</span>
+                    <div class="img-box">
+                        <img src="https://m.media-amazon.com/images/I/61SUj2aKoEL._AC_SX679_.jpg" class="product-img" alt="Sony Headphones">
+                    </div>
+                    <div>
+                        <div class="product-title">Sony WH-1000XM5 Wireless Noise Canceling Headphones</div>
+                        <div class="rating">★★★★☆ <span>(850)</span></div>
+                        <div class="price-box"><span class="price">$398.00</span><span class="old-price">$499.00</span></div>
+                    </div>
+                    <button class="add-cart-btn" onclick="addToCart('Sony WH-1000XM5 Headphones', 398, 'https://m.media-amazon.com/images/I/61SUj2aKoEL._AC_SX679_.jpg')"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="card-actions">
+                        <button class="action-btn" onclick="toggleWishlist(this)"><i class="fa-regular fa-heart"></i></button>
+                        <button class="action-btn" onclick="openQuickView('Apple Watch Series 9', '$429.00', 'https://m.media-amazon.com/images/I/71GLMJ7TQiL._AC_SX679_.jpg')"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+                    <span class="discount-badge">SAVE 10%</span>
+                    <div class="img-box">
+                        <img src="https://m.media-amazon.com/images/I/71GLMJ7TQiL._AC_SX679_.jpg" class="product-img" alt="Apple Watch">
+                    </div>
+                    <div>
+                        <div class="product-title">Apple Watch Series 9 GPS 45mm Smartwatch</div>
+                        <div class="rating">★★★★★ <span>(2,100)</span></div>
+                        <div class="price-box"><span class="price">$429.00</span><span class="old-price">$479.00</span></div>
+                    </div>
+                    <button class="add-cart-btn" onclick="addToCart('Apple Watch Series 9', 429, 'https://m.media-amazon.com/images/I/71GLMJ7TQiL._AC_SX679_.jpg')"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="card-actions">
+                        <button class="action-btn" onclick="toggleWishlist(this)"><i class="fa-regular fa-heart"></i></button>
+                        <button class="action-btn" onclick="openQuickView('Apple iPhone 15 Pro Max', '$1,199.00', 'https://m.media-amazon.com/images/I/61bK6PMOC3L._AC_SX679_.jpg')"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+                    <span class="discount-badge">HOT DEAL</span>
+                    <div class="img-box">
+                        <img src="https://m.media-amazon.com/images/I/61bK6PMOC3L._AC_SX679_.jpg" class="product-img" alt="iPhone 15">
+                    </div>
+                    <div>
+                        <div class="product-title">Apple iPhone 15 Pro Max (256 GB) - Natural Titanium</div>
+                        <div class="rating">★★★★★ <span>(3,400)</span></div>
+                        <div class="price-box"><span class="price">$1,199.00</span></div>
+                    </div>
+                    <button class="add-cart-btn" onclick="addToCart('Apple iPhone 15 Pro Max', 1199, 'https://m.media-amazon.com/images/I/61bK6PMOC3L._AC_SX679_.jpg')"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="card-actions">
+                        <button class="action-btn" onclick="toggleWishlist(this)"><i class="fa-regular fa-heart"></i></button>
+                        <button class="action-btn" onclick="openQuickView('Sony Alpha A7 IV Camera', '$2,498.00', 'https://m.media-amazon.com/images/I/71e4n6-y1-L._AC_SX679_.jpg')"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+                    <span class="discount-badge">PRO GEAR</span>
+                    <div class="img-box">
+                        <img src="https://m.media-amazon.com/images/I/71e4n6-y1-L._AC_SX679_.jpg" class="product-img" alt="Camera">
+                    </div>
+                    <div>
+                        <div class="product-title">Sony Alpha 7 IV Full-Frame Mirrorless Camera</div>
+                        <div class="rating">★★★★★ <span>(940)</span></div>
+                        <div class="price-box"><span class="price">$2,498.00</span></div>
+                    </div>
+                    <button class="add-cart-btn" onclick="addToCart('Sony Alpha 7 IV Camera', 2498, 'https://m.media-amazon.com/images/I/71e4n6-y1-L._AC_SX679_.jpg')"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="card-actions">
+                        <button class="action-btn" onclick="toggleWishlist(this)"><i class="fa-regular fa-heart"></i></button>
+                        <button class="action-btn" onclick="openQuickView('PlayStation 5 Console', '$499.00', 'https://m.media-amazon.com/images/I/619BkvKW35L._AC_SX679_.jpg')"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+                    <span class="discount-badge">BESTSELLER</span>
+                    <div class="img-box">
+                        <img src="https://m.media-amazon.com/images/I/619BkvKW35L._AC_SX679_.jpg" class="product-img" alt="PS5">
+                    </div>
+                    <div>
+                        <div class="product-title">PlayStation 5 Console (PS5 Slim Disc Edition)</div>
+                        <div class="rating">★★★★★ <span>(5,120)</span></div>
+                        <div class="price-box"><span class="price">$499.00</span></div>
+                    </div>
+                    <button class="add-cart-btn" onclick="addToCart('PlayStation 5 Console', 499, 'https://m.media-amazon.com/images/I/619BkvKW35L._AC_SX679_.jpg')"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <div class="newsletter">
+        <h3>Subscribe to Lopis VIP Deals</h3>
+        <p>Get instant updates on flash sales, discount coupons, and new tech launches.</p>
+        <div class="newsletter-form">
+            <input type="email" placeholder="Enter your email address...">
+            <button onclick="showToast('Thank you for subscribing!')">Subscribe</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Get to Know Us</h4>
+                <ul>
+                    <li><a href="#">About Lopis</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press Releases</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Make Money with Us</h4>
+                <ul>
+                    <li><a href="#">Sell on Lopis</a></li>
+                    <li><a href="#">Affiliate Program</a></li>
+                    <li><a href="#">Fulfillment by Lopis</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Let Us Help You</h4>
+                <ul>
+                    <li><a href="#">Your Account</a></li>
+                    <li><a href="#">Returns & Replacements</a></li>
+                    <li><a href="#">Help Center</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <strong>Lopis.com</strong>, Inc. All rights reserved.</p>
+            <div>Payment Options Supported: Visa, MasterCard, PayPal, Apple Pay</div>
+        </div>
+    </footer>
+
+    <!-- Slide-Out Shopping Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cartOverlay" onclick="toggleCartDrawer()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Shopping Cart (<span id="cartDrawerCount">0</span>)</h3>
+            <span class="close-cart" onclick="toggleCartDrawer()"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+        <div class="cart-body" id="cartItemsContainer">
+            <p style="text-align: center; color: #64748b; margin-top: 50px;">Your cart is currently empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal:</span>
+                <span id="cartSubtotal" style="color:#ff6b00;">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="alert('Proceeding to Secure Checkout!')">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-card">
+            <span class="close-modal" onclick="closeQuickView()"><i class="fa-solid fa-xmark"></i></span>
+            <img src="" id="modalImg" style="width: 100%; height: 220px; object-fit: contain;">
+            <div>
+                <h2 id="modalTitle" style="font-size: 18px; font-weight: 800; margin-bottom: 10px;"></h2>
+                <div style="color: #f59e0b; margin-bottom: 10px;">★★★★★ (1,000+ Reviews)</div>
+                <div id="modalPrice" style="font-size: 24px; font-weight: 800; color: #ff6b00; margin-bottom: 15px;"></div>
+                <p style="font-size: 13px; color: #64748b; margin-bottom: 20px;">Fast 1-day delivery available. Includes 1-year official manufacturer warranty with free returns.</p>
+                <button class="add-cart-btn" onclick="closeQuickView(); showToast('Item added to cart!');">Add to Shopping Bag</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Popup Notification -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMsg">Action completed successfully!</span>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        let cart = [];
+        let wishlistCount = 0;
+
+        // Dynamic Cart Logic
+        function addToCart(title, price, img) {
+            cart.push({ title, price, img });
+            updateCartUI();
+            showToast(`Added "${title}" to your cart!`);
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            document.getElementById('cartDrawerCount').innerText = cart.length;
+
+            const container = document.getElementById('cartItemsContainer');
+            let subtotal = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p style="text-align: center; color: #64748b; margin-top: 50px;">Your cart is currently empty.</p>`;
+            } else {
+                container.innerHTML = cart.map((item, index) => {
+                    subtotal += item.price;
+                    return `
+                        <div class="cart-item">
+                            <img src="${item.img}">
+                            <div class="cart-item-info">
+                                <div class="cart-item-title">${item.title}</div>
+                                <div class="cart-item-price">$${item.price}</div>
+                            </div>
+                            <i class="fa-solid fa-trash" style="color:#ef4444; cursor:pointer;" onclick="removeFromCart(${index})"></i>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            document.getElementById('cartSubtotal').innerText = `$${subtotal.toFixed(2)}`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function toggleCartDrawer() {
+            document.getElementById('cartDrawer').classList.toggle('open');
+            document.getElementById('cartOverlay').classList.toggle('open');
+        }
+
+        // Wishlist Toggle
+        function toggleWishlist(btn) {
+            const icon = btn.querySelector('i');
+            if (icon.classList.contains('fa-regular')) {
+                icon.classList.remove('fa-regular');
+                icon.classList.add('fa-solid');
+                icon.style.color = '#ef4444';
+                wishlistCount++;
+                showToast("Added to your Wishlist!");
+            } else {
+                icon.classList.remove('fa-solid');
+                icon.classList.add('fa-regular');
+                icon.style.color = '#64748b';
+                wishlistCount--;
+            }
+            document.getElementById('wishlistCount').innerText = wishlistCount;
+        }
+
+        // Quick View Modal
+        function openQuickView(title, price, img) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalPrice').innerText = price;
+            document.getElementById('modalImg').src = img;
+            document.getElementById('modalOverlay').style.display = 'flex';
+        }
+
+        function closeQuickView() {
+            document.getElementById('modalOverlay').style.display = 'none';
+        }
+
+        // Toast Notification System
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Product Search Filter
+        function searchProducts() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('product-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                let title = cards[i].getElementsByClassName('product-title')[0].innerText.toLowerCase();
+                if (title.includes(input)) {
+                    cards[i].style.display = "flex";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
